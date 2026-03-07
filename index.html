@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity B2B Sales Outreach</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Sidebar Progress -->
+    <div class="sidebar">
+        <div class="logo">
+            <span>⚡ Antigravity</span>
+        </div>
+        <div class="step-indicator">
+            <div class="step-item active" data-step="1">
+                <div class="number">1</div>
+                <div class="label">Nhập Thông Tin</div>
+            </div>
+            <div class="step-item" data-step="2">
+                <div class="number">2</div>
+                <div class="label">Research Insight</div>
+            </div>
+            <div class="step-item" data-step="3">
+                <div class="number">3</div>
+                <div class="label">Tạo Cold Emails</div>
+            </div>
+            <div class="step-item" data-step="4">
+                <div class="number">4</div>
+                <div class="label">Review & Edit</div>
+            </div>
+            <div class="step-item" data-step="5">
+                <div class="number">5</div>
+                <div class="label">Gửi & Theo Dõi</div>
+            </div>
+            <div class="step-item" data-step="6">
+                <div class="number">6</div>
+                <div class="label">Kết Quả Cuối</div>
+            </div>
+        </div>
+
+        <!-- Cấu Hình AI (Riêng biệt) -->
+        <div class="ai-config"
+            style="margin-top: 1.5rem; padding: 1rem; background: rgba(0,242,254,0.03); border: 1px solid rgba(0,242,254,0.15); border-radius: 10px;">
+            <h4
+                style="font-size: 0.8rem; color: var(--primary); margin-bottom: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">
+                ⚙️ Cấu Hình AI</h4>
+
+            <div style="margin-bottom: 0.6rem;">
+                <label style="font-size: 0.7rem; color: #8899aa; text-transform: uppercase;">API URL</label>
+                <input type="text" id="api-url" value="https://api.groq.com/openai/v1/chat/completions"
+                    style="width: 100%; padding: 6px 8px; font-size: 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: #ccc;">
+            </div>
+
+            <div style="margin-bottom: 0.6rem;">
+                <label style="font-size: 0.7rem; color: #8899aa; text-transform: uppercase;">API Key 🔒</label>
+                <input type="password" id="api-key" placeholder="gsk_..."
+                    style="width: 100%; padding: 6px 8px; font-size: 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: #ccc;">
+            </div>
+
+            <div style="margin-bottom: 0.6rem;">
+                <label style="font-size: 0.7rem; color: #8899aa; text-transform: uppercase;">🔍 Agent 1
+                    (Research)</label>
+                <input type="text" id="api-model-agent1" value="llama-3.1-8b-instant"
+                    style="width: 100%; padding: 6px 8px; font-size: 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: #ccc;">
+            </div>
+
+            <div>
+                <label style="font-size: 0.7rem; color: #8899aa; text-transform: uppercase;">📊 Agent 2
+                    (Analyst)</label>
+                <input type="text" id="api-model-agent2" value="meta-llama/llama-4-scout-17b-16e-instruct"
+                    style="width: 100%; padding: 6px 8px; font-size: 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: #ccc;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+        <!-- Step 1: Intake -->
+        <section class="wizard-step active" id="step-1">
+            <h1>Prospect Intake</h1>
+            <p class="subtitle">Bắt đầu bằng cách cung cấp thông tin về khách hàng tiềm năng.</p>
+
+            <div class="form-group">
+                <label>Website URL (Chính thức)</label>
+                <input type="url" id="website" placeholder="https://example-factory.com">
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Facebook / LinkedIn Page</label>
+                    <input type="url" id="company-social" placeholder="Link trang công ty">
+                </div>
+                <div class="form-group">
+                    <label>LinkedIn Cá Nhân (Key Maker)</label>
+                    <input type="url" id="person-social" placeholder="Production/Automation/Purchasing">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>File đính kèm (Catalogue/Ảnh sản phẩm)</label>
+                <input type="file" id="upload-file" accept=".pdf,image/*">
+            </div>
+
+            <div class="form-group">
+                <label>Ghi chú thủ công (Tùy chọn)</label>
+                <textarea id="manual-notes" rows="4"
+                    placeholder="Ngành nghề, linh kiện điển hình (connector, pin Ø2-5mm), quy mô, vấn đề biết trước..."></textarea>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn-primary" onclick="goToStep(2)">Nghiên cứu Insight (AI) ➔</button>
+            </div>
+        </section>
+
+        <!-- Step 2: Research -->
+        <section class="wizard-step" id="step-2">
+            <h1>Deep Insight Research</h1>
+            <p class="subtitle">Kết quả AI trích xuất và phân tích từ nguồn dữ liệu (Crawl Website / Social / Job
+                Postings).</p>
+
+            <div class="card" style="margin-bottom: 1.5rem; position: relative;" id="insight-loading-container">
+                <div id="ai-loading-overlay"
+                    style="display: none; position: fixed; inset: 0; background: rgba(10, 15, 30, 0.92); align-items: center; justify-content: center; z-index: 1000;">
+                    <div style="text-align: center; max-width: 400px;">
+                        <div class="spinner"
+                            style="width: 50px; height: 50px; border: 4px solid rgba(0,242,254,0.15); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 1.5rem;">
+                        </div>
+                        <p id="ai-loading-status" style="color: var(--text-light); font-size: 1rem; font-weight: 500;">
+                            🔍 Agent 1: Đang nghiên cứu...</p>
+                        <div style="margin-top: 1rem; display: flex; gap: 0.5rem; justify-content: center;">
+                            <div
+                                style="width: 12px; height: 12px; border-radius: 50%; background: var(--primary); animation: pulse 1.5s infinite;">
+                            </div>
+                            <div
+                                style="width: 12px; height: 12px; border-radius: 50%; background: rgba(0,242,254,0.3); animation: pulse 1.5s infinite 0.5s;">
+                            </div>
+                        </div>
+                        <style>
+                            @keyframes spin {
+                                100% {
+                                    transform: rotate(360deg);
+                                }
+                            }
+
+                            @keyframes pulse {
+
+                                0%,
+                                100% {
+                                    opacity: 0.4;
+                                    transform: scale(0.8);
+                                }
+
+                                50% {
+                                    opacity: 1;
+                                    transform: scale(1.2);
+                                }
+                            }
+                        </style>
+                    </div>
+                </div>
+
+                <h3>🏢 Tóm tắt Công ty (Phân tích bởi Agent 2)</h3>
+                <p id="insight-company-summary" style="font-size: 0.95rem; color: #b0c4de; line-height: 1.6;">
+                    Đang tải dữ liệu mô phỏng...
+                </p>
+            </div>
+
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <h3>🔍 Dữ liệu từ Agent 1 (Research)</h3>
+                <div id="research-raw-data"
+                    style="font-size: 0.85rem; color: #8899a6; line-height: 1.5; max-height: 200px; overflow-y: auto; background: rgba(0,0,0,0.15); padding: 1rem; border-radius: 8px;">
+                    <!-- Raw data will be injected here -->
+                    Chưa có dữ liệu thô.
+                </div>
+            </div>
+
+            <div class="grid-2" id="insight-results">
+                <div class="card">
+                    <div class="tag">Analysis</div>
+                    <h3>Pain Points & Window</h3>
+                    <div class="insight-item" id="insight-painpoints"><strong>Pain Point:</strong> Đang tải...</div>
+                    <div class="insight-item" id="insight-buyingwindow"><strong>Buying Window:</strong> Đang tải...
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="tag" style="background: var(--primary);">Match</div>
+                    <h3>Lý do phù hợp Antigravity</h3>
+                    <div class="insight-item" id="insight-matchreason">Đang phân tích tính phù hợp...</div>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn-secondary" onclick="goToStep(1)">Quay lại</button>
+                <button class="btn-primary" onclick="goToStep(3)">Sinh 3 mẫu Email ➔</button>
+            </div>
+        </section>
+
+        <!-- Step 3: Variants -->
+        <section class="wizard-step" id="step-3">
+            <h1>Email Variants</h1>
+            <p class="subtitle">AI đã tạo ra 3 phiên bản email tập trung vào các góc tiếp cận khác nhau.</p>
+
+            <div class="email-variants" id="email-list">
+                <!-- Data will be injected here -->
+            </div>
+
+            <div class="btn-container">
+                <button class="btn-secondary" onclick="goToStep(2)">Quay lại</button>
+                <button class="btn-primary" onclick="goToStep(4)">Review & Chỉnh sửa ➔</button>
+            </div>
+        </section>
+
+        <!-- Step 4: Review -->
+        <section class="wizard-step" id="step-4">
+            <h1>Review & Customize</h1>
+            <p class="subtitle">Kiểm tra tính chính xác và tùy biến Manual trước khi gửi đi.</p>
+
+            <div class="grid-2">
+                <!-- Checklist thủ công -->
+                <div class="card" style="box-shadow: inset 0 0 20px rgba(0,0,0,0.5);">
+                    <h3>☑️ Checklist Chuẩn Bị</h3>
+                    <div
+                        style="display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem; font-size: 0.9rem; color: #b0c4de;">
+                        <label><input type="checkbox" style="margin-right:8px"> Kiểm tra Insight chính xác (Tránh đoán
+                            mò)</label>
+                        <label><input type="checkbox" style="margin-right:8px"> Đã đính kèm ảnh/Logo Antigravity</label>
+                        <label><input type="checkbox" style="margin-right:8px" checked> Giọng điệu chân thành, không
+                            sale-y</label>
+                        <div
+                            style="margin-top: 0.5rem; padding: 0.8rem; background: rgba(255,255,255,0.05); border-radius: 6px;">
+                            <a href="https://www.mail-tester.com/" target="_blank"
+                                style="color: var(--primary); text-decoration: none;">🔍 Bấm để Test Spam Score ↗</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chỉnh sửa Email -->
+                <div class="card">
+                    <div class="form-group">
+                        <label>Tên người nhận (Từ LinkedIn)</label>
+                        <input type="text" id="recipient-name" value="Anh/Chị Quản lý Sản xuất">
+                    </div>
+                    <div class="form-group">
+                        <label>Nội dung Email (Final Edit)</label>
+                        <div id="editable-email" contenteditable="true"
+                            style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; line-height: 1.6; border: 1px dashed var(--border); font-size: 0.95rem;">
+                            Vui lòng chọn 1 email ở bước 3 để bắt đầu chỉnh sửa...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn-secondary" onclick="goToStep(3)">Quay lại</button>
+                <button class="btn-primary" onclick="goToStep(5)">Lên lịch gửi ➔</button>
+            </div>
+        </section>
+
+        <!-- Step 5: Send & Track -->
+        <section class="wizard-step" id="step-5">
+            <h1>Gửi & Theo Dõi</h1>
+            <p class="subtitle">Email sẽ được đưa vào Sequence tự động.</p>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Sequence Flow</h3>
+                    <div class="insight-item">✅ <strong>Email 1:</strong> Gửi ngay bây giờ</div>
+                    <div class="insight-item" style="opacity: 0.7;">⏳ <strong>Follow-up 1:</strong> Sau 4 ngày (Nhắc
+                        video/drawing)</div>
+                </div>
+                <div class="card">
+                    <h3>Tracking (Mô phỏng)</h3>
+                    <div class="grid-2">
+                        <div class="stat-box">
+                            <div class="stat-value" style="color:var(--primary)">--%</div>
+                            <div class="stat-label">Open Rate</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value" style="color:#00fa9a">--%</div>
+                            <div class="stat-label">Reply Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn-secondary" onclick="goToStep(4)">Quay lại</button>
+                <button class="btn-primary" onclick="openMailClient()">📨 Mở Mail & Gửi (mail.mtas.vn)</button>
+                <button class="btn-primary" onclick="confirmSend()">Xác nhận đã gửi 🚀</button>
+            </div>
+        </section>
+
+        <!-- Step 6: Output -->
+        <section class="wizard-step" id="step-6">
+            <h1>Prospect Final Output</h1>
+            <p class="subtitle">Tài liệu đóng gói chiến dịch đã hoàn thành.</p>
+
+            <div id="final-report" style="margin-bottom: 2rem;">
+                <!-- Final results 2 columns injected here -->
+            </div>
+
+            <div class="btn-container" style="justify-content: center;">
+                <button class="btn-secondary" onclick="location.reload()">Khách hàng mới ⟳</button>
+                <button class="btn-primary" onclick="window.print()">In PDF / Lưu trữ ⬇</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
