@@ -42,39 +42,31 @@
                 <div class="number">6</div>
                 <div class="label">Kết Quả Cuối</div>
             </div>
+          <!-- Cấu Hình AI -->
+        <div class="ai-config">
+            <h4><span>⚙️</span> Cấu Hình AI</h4>
+
+            <div class="ai-config-group">
+                <label>API URL</label>
+                <input type="text" id="api-url" value="https://api.groq.com/openai/v1/chat/completions">
+            </div>
+
+            <div class="ai-config-group">
+                <label>API Key 🔒</label>
+                <input type="password" id="api-key" placeholder="gsk_...">
+            </div>
+
+            <div class="ai-config-group">
+                <label>🔍 Agent 1 (Research)</label>
+                <input type="text" id="api-model-agent1" value="llama-3.1-8b-instant">
+            </div>
+
+            <div class="ai-config-group">
+                <label>📊 Agent 2 (Analyst)</label>
+                <input type="text" id="api-model-agent2" value="meta-llama/llama-4-scout-17b-16e-instruct">
+            </div>
         </div>
 
-        <!-- Cấu Hình AI (Riêng biệt) -->
-        <div class="ai-config"
-            style="margin-top: 1.5rem; padding: 1rem; background: rgba(0,242,254,0.03); border: 1px solid rgba(0,242,254,0.15); border-radius: 10px;">
-            <h4
-                style="font-size: 0.8rem; color: var(--primary); margin-bottom: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">
-                ⚙️ Cấu Hình AI</h4>
-
-            <div style="margin-bottom: 0.6rem;">
-                <label style="font-size: 0.7rem; color: #8899aa; text-transform: uppercase;">API URL</label>
-                <input type="text" id="api-url" value="https://api.groq.com/openai/v1/chat/completions"
-                    style="width: 100%; padding: 6px 8px; font-size: 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: #ccc;">
-            </div>
-
-            <div style="margin-bottom: 0.6rem;">
-                <label style="font-size: 0.7rem; color: #8899aa; text-transform: uppercase;">API Key 🔒</label>
-                <input type="password" id="api-key" placeholder="gsk_..."
-                    style="width: 100%; padding: 6px 8px; font-size: 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: #ccc;">
-            </div>
-
-            <div style="margin-bottom: 0.6rem;">
-                <label style="font-size: 0.7rem; color: #8899aa; text-transform: uppercase;">🔍 Agent 1
-                    (Research)</label>
-                <input type="text" id="api-model-agent1" value="llama-3.1-8b-instant"
-                    style="width: 100%; padding: 6px 8px; font-size: 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: #ccc;">
-            </div>
-
-            <div>
-                <label style="font-size: 0.7rem; color: #8899aa; text-transform: uppercase;">📊 Agent 2
-                    (Analyst)</label>
-                <input type="text" id="api-model-agent2" value="meta-llama/llama-4-scout-17b-16e-instruct"
-                    style="width: 100%; padding: 6px 8px; font-size: 0.75rem; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: #ccc;">
             </div>
         </div>
     </div>
