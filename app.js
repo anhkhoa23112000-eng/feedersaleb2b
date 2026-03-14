@@ -1,73 +1,50 @@
 // =============================================
 // 🔍 AGENT 1: RESEARCH AGENT (Trinh sát chuyên sâu)
 // =============================================
-const RESEARCH_AGENT_PROMPT = `Bạn là chuyên gia trinh sát thương mại B2B. Bạn được thuê để lập hồ sơ chi tiết về một công ty khách hàng tiềm năng.
+const RESEARCH_AGENT_PROMPT = `Bạn là chuyên gia trinh sát thương mại B2B bậc thầy. Bạn được thuê để lập hồ sơ đa chiều về một công ty khách hàng tiềm năng.
 
-⚠️ QUY TẮC QUAN TRỌNG NHẤT:
-- Bạn KHÔNG có khả năng truy cập internet hay crawl website. Bạn CHỈ dựa vào thông tin được cung cấp bên dưới.
-- Nếu người dùng cung cấp URL website, hãy phân tích TÊN MIỀN để suy luận về ngành nghề (ví dụ: namgaco.com.vn → "nấm" → công ty nấm/thực phẩm).
-- Nguồn dữ liệu CHÍNH XÁC NHẤT là phần "Ghi chú từ Sales". Hãy ƯU TIÊN dùng thông tin từ đây.
-- TUYỆT ĐỐI KHÔNG được bịa đặt thông tin. Nếu không biết, hãy ghi rõ "Không có thông tin" hoặc "Cần xác minh thêm".
-- KHÔNG đoán mò sản phẩm/ngành nghề nếu không có căn cứ rõ ràng.
+⚠️ QUY TẮC QUAN TRỌNG:
+- Trinh sát dựa trên URL, TÊN MIỀN, Link Social, và Ghi chú.
+- ƯU TIÊN thông tin từ "Ghi chú từ Sales".
+- Phân tích PESTLE vĩ mô TÓM TẮT cho ngành nghề đó (Political, Economic, Social, Tech, Legal, Environmental barriers & benefits).
+- Tìm kiếm Insight sâu sắc: quy mô, đối tác, dự đoán supply chain, bottlenecks.
+- TUYỆT ĐỐI KHÔNG BỊA ĐẶT. Nếu không biết ghi 'Cần xác minh thêm'.
 
-NHIỆM VỤ: Dựa vào URL website, link social media, và đặc biệt ghi chú chi tiết từ người dùng, hãy tổng hợp hồ sơ công ty:
-
-1. Tên công ty chính xác (phân tích từ URL nếu cần), địa chỉ, quy mô.
-2. CÁC SẢN PHẨM CHÍNH - CHỈ liệt kê những gì có trong ghi chú hoặc suy luận được từ tên miền. KHÔNG bịa.
-3. Linh kiện / nguyên liệu sản xuất điển hình kèm kích thước nếu biết.
-4. Dự đoán ngành nghề từ tên miền và ghi chú.
-5. Thông tin tuyển dụng, mở rộng, tin tức nếu BIẾT CHẮC. Nếu không biết → ghi "Không có thông tin".
-6. Đối thủ / nhà cung cấp thiết bị hiện tại nếu biết.
-
-DỰ ĐOÁN QUY TRÌNH SẢN XUẤT (Chỉ khi đã xác định đúng sản phẩm):
-- Từ sản phẩm chính → dự đoán quy trình sản xuất từng bước.
-- Xác định KHÂU NÀO có thể cần cấp liệu tự động (vibratory feeder / centrifugal feeder):
-  + Khâu cấp linh kiện nhỏ (Ø2-10mm) vào máy lắp ráp
-  + Khâu đếm-đóng gói sản phẩm hoàn thiện (nắp chai, nút, linh kiện nhỏ...)
-  + Khâu phân loại/kiểm tra chất lượng
-- Nếu sản phẩm là thực phẩm/nông sản: cấp liệu cho khâu đóng gói, đếm, chiết rót.
+NHIỆM VỤ:
+1. Profile: Tên, địa chỉ, quy mô. CÁC SẢN PHẨM CHÍNH.
+2. Linh kiện / nguyên liệu liên quan đến lắp ráp tự động (ví dụ: cần vibratory bowl feeder, robot arm...).
+3. PESTLE Impact: Phân tích nhanh 1-2 rào cản vĩ mô (Barriers) và lợi thế (Benefits) mà ngành này đang gặp.
+4. Dự đoán Quy trình sản xuất & Bottleneck. (Khâu nào cần cấp liệu, đóng gói tự động).
 
 TRẢ VỀ JSON CHUẨN:
 {
-  "companyName": "Tên chính xác (hoặc suy luận từ URL)",
-  "address": "Địa chỉ nếu biết, không biết ghi 'Cần xác minh'",
-  "scale": "Quy mô nếu biết, không biết ghi 'Cần xác minh'",
-  "products": ["Sản phẩm 1 (từ ghi chú/URL)", "Sản phẩm 2"],
-  "components": ["Nguyên liệu/linh kiện nếu biết"],
-  "estimatedProcess": "Quy trình sản xuất dự đoán từng bước (CHỈ khi đã biết đúng sản phẩm)",
-  "feederOpportunity": "Khâu nào cần vibratory/centrifugal feeder và tại sao",
-  "socialMediaInsights": "Thông tin từ social nếu có link, không có ghi 'Không có dữ liệu'",
-  "newsInsights": "Tin tức nếu biết chắc, không biết ghi 'Không có dữ liệu'",
-  "jobPostings": "Tuyển dụng nếu biết, không biết ghi 'Không có dữ liệu'",
-  "competitors": "Đối thủ/supplier nếu biết, không biết ghi 'Cần xác minh'",
   "otherInsights": "Thông tin bổ sung hoặc cảnh báo về độ chính xác"
 }`;
 
 // =============================================
 // 📊 AGENT 2: ANALYST & WRITER AGENT (Chiến lược gia)
 // =============================================
-const ANALYST_AGENT_PROMPT = `Bạn là một chuyên gia Sales B2B với hơn 15 năm kinh nghiệm trong ngành bán mâm xoay cấp liệu (vibratory bowl feeder). Bạn đang bán sản phẩm mâm xoay cấp liệu cao cấp Antigravity.
+const ANALYST_AGENT_PROMPT = `Bạn là một chuyên gia B2B Cold Email Genius & Chiến lược gia Sales cấp cao của Antigravity (bán thiết bị tự động hóa, Mâm rung cấp liệu cao cấp). 
 
-Dựa vào BÁO CÁO NGHIÊN CỨU bên dưới (do đội ngũ Research Agent của bạn thu thập), hãy hoàn thành 2 nhiệm vụ:
+Dựa vào BÁO CÁO NGHIÊN CỨU (có chứa PESTLE impact) từ Agent 1, hãy:
 
-NHIỆM VỤ 1 - PHÂN TÍCH CHIẾN LƯỢC (~200 từ):
-Viết bản phân tích chuyên sâu về công ty này với tư cách sale B2B dày dặn kinh nghiệm:
-- companySummary: Tóm tắt công ty (ngành, sản phẩm, quy mô, quy trình sản xuất).
-- painPoint: Xác định chính xác nỗi đau của họ liên quan đến cấp liệu (kẹt, chậm, downtime, noise...).
-- buyingWindow: Phát hiện dấu hiệu mua hàng (mở rộng, tuyển dụng, thay supplier, budget cycle).
-- matchReason: Phân tích tại sao giải pháp Antigravity phù hợp với họ (cụ thể, có số liệu).
+NHIỆM VỤ 1 - CHIẾN LƯỢC MỞ RỘNG TẦM NHÌN:
+- companySummary: Tóm tắt ngành và quy trình (Tích hợp cái nhìn PESTLE).
+- painPoint: Nỗi đau sâu sắc về Cấp liệu / Vận hành (kẹt liệu, thiếu nhân công, chi phí...).
+- buyingWindow: Dấu hiệu mua hàng (có thể liên kết với xu hướng kinh tế/môi trường).
+- matchReason: Điểm chạm cụ thể (có định lượng) tại sao Antigravity giúp được.
 
-NHIỆM VỤ 2 - VIẾT 3 COLD EMAIL (120-180 từ mỗi email, tiếng Việt):
-Mỗi email nhấn mạnh 1 góc insight khác nhau để test A/B:
-- Subject: 4-7 từ, cá nhân hóa theo sản phẩm/linh kiện công ty, authentic, không sale-y, không spam trigger.
-- Personalization: Dùng insight cụ thể về linh kiện/quy trình của họ.
-- Pain point: Highlight vấn đề thực tế từ research.
-- Value Prop rõ ràng: Tốc độ 100-150 pcs/phút cho Ø2-5mm, giảm kẹt 80-90%, độ ồn thấp, dễ bảo trì.
-- Social proof: 'Hỗ trợ nhà máy connector tại Bình Dương/Đồng Nai đạt 120-140 pcs/phút không kẹt'.
-- CTA: Mời reply kèm drawing/thông số để gửi video demo. Không dùng 'click here'.
-- Giọng điệu: Chân thành, chuyên nghiệp, như kỹ sư chia sẻ kinh nghiệm thực tế.
+NHIỆM VỤ 2 - VIẾT 3 EMAIL THEO FRAMEWORK COLD EMAIL GENIUS:
+Tạo 3 email "Phá băng" (Tiếng Việt) cực bén, cá nhân hóa, chuẩn Sequence:
+1. Email 1 (Deep Personalization): Mở đầu bằng sự am hiểu về quy trình sản xuất của họ / PESTLE insight, dẫn vào việc Antigravity 
+ giải quyết Pain Point.
+2. Email 2 (ROI/Efficiency Hook): Đánh mạnh con số (giảm 80% kẹt, tăng speed lên 150ppm). Cực kỳ súc tích.
+3. Email 3 (Social Proof / Peer Case): Lấy 1 case study giả định trong cùng ngành để kích thích fomo. 
+- Tiêu đề (Subject): Gây tò mò, <6 từ, cá nhân hóa. KHÔNG clickbait.
+- Tránh TỪ KHÓA SPAM.
+- Giọng văn chân thành của một Kỹ sư/Founder.
 
-TRẢ VỀ KẾT QUẢ DƯỚI DẠNG JSON CHUẨN:
+JSON CHUẨN:
 {
   "insight": {
     "companySummary": "...",
@@ -76,9 +53,9 @@ TRẢ VỀ KẾT QUẢ DƯỚI DẠNG JSON CHUẨN:
     "matchReason": "..."
   },
   "emails": [
-    { "tag": "Technical", "subject": "...", "body": "..." },
-    { "tag": "Efficiency", "subject": "...", "body": "..." },
-    { "tag": "Authentic", "subject": "...", "body": "..." }
+    { "tag": "Personalized", "subject": "...", "body": "..." },
+    { "tag": "ROI-Focus", "subject": "...", "body": "..." },
+    { "tag": "SocialProof", "subject": "...", "body": "..." }
   ]
 }`;
 
@@ -359,10 +336,22 @@ async function processIntake() {
 // RENDER INSIGHT LÊN GIAO DIỆN
 // =============================================
 function renderInsight() {
-    document.getElementById('insight-company-summary').innerHTML = prospectData.industry;
-    document.getElementById('insight-painpoints').innerHTML = `<strong>Pain Point:</strong> ${prospectData.painPoint}`;
-    document.getElementById('insight-buyingwindow').innerHTML = `<strong>Buying Window:</strong> ${prospectData.buyingWindow}`;
+    document.getElementById('insight-company-summary').innerHTML = `<strong>Company:</strong> ${prospectData.industry}`;
+    document.getElementById('insight-painpoints').innerHTML = `<strong>Pain Point sâu sắc:</strong> ${prospectData.painPoint}`;
+    document.getElementById('insight-buyingwindow').innerHTML = `<strong>Buying Window & Trend:</strong> ${prospectData.buyingWindow}`;
     document.getElementById('insight-matchreason').innerHTML = prospectData.matchReason;
+
+    // Render PESTLE data if available from Agent 1
+    const pBarriersEl = document.getElementById('insight-pestle-barriers');
+    const pBenefitsEl = document.getElementById('insight-pestle-benefits');
+    
+    if (researchData && researchData.pestleImpact) {
+        pBarriersEl.innerHTML = `<strong>Barriers (PESTLE):</strong> ${researchData.pestleImpact.barriers || 'Chưa xác định'}`;
+        pBenefitsEl.innerHTML = `<strong>Benefits (PESTLE):</strong> ${researchData.pestleImpact.benefits || 'Chưa xác định'}`;
+    } else {
+        pBarriersEl.innerHTML = `<strong>Barriers (PESTLE):</strong> API không trả về data`;
+        pBenefitsEl.innerHTML = `<strong>Benefits (PESTLE):</strong> API không trả về data`;
+    }
 
     // Hiển thị Raw Research Data nếu có
     const rawEl = document.getElementById('research-raw-data');
@@ -462,7 +451,9 @@ function generateFinalReport() {
                 <div class="insight-item" style="margin-bottom: 0.8rem;"><strong>Linh kiện:</strong> ${prospectData.linhKien}</div>
                 <div class="insight-item" style="margin-bottom: 0.8rem;"><strong>Pain Point:</strong> ${prospectData.painPoint}</div>
                 <div class="insight-item" style="margin-bottom: 0.8rem;"><strong>Buying Window:</strong> ${prospectData.buyingWindow}</div>
-                <div class="insight-item"><strong>Lý do phù hợp:</strong> ${prospectData.matchReason}</div>
+                <div class="insight-item" style="margin-bottom: 0.8rem;"><strong>Lý do phù hợp:</strong> ${prospectData.matchReason}</div>
+                <div class="insight-item" style="margin-bottom: 0.8rem; color: #ff5252;"><strong>Barriers:</strong> ${researchData && researchData.pestleImpact ? researchData.pestleImpact.barriers : 'Chưa xác định'}</div>
+                <div class="insight-item" style="color: #00fa9a;"><strong>Benefits:</strong> ${researchData && researchData.pestleImpact ? researchData.pestleImpact.benefits : 'Chưa xác định'}</div>
             </div>
 
             <!-- Cột Email Final -->
